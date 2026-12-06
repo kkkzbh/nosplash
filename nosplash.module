@@ -1,0 +1,84 @@
+#!name=NoSplash 去广告
+#!desc=开屏/插屏广告拦截：国内主流广告联盟与聚合平台，共 48 条，纯域名 REJECT，无 MITM、无脚本
+#!category=去广告
+
+# 主页与更新：https://github.com/kkkzbh/nosplash
+
+# 适用：Shadowrocket（小火箭）。规则写法与 Surge 模块兼容。
+# 安装：打开 https://kkkzbh.github.io/nosplash/ 一键安装，或在小火箭「配置 → 模块 → +」
+#       里填入 https://raw.githubusercontent.com/kkkzbh/nosplash/main/nosplash.module
+#
+# 原理：只拦广告 SDK 的请求域名。SDK 拿不到广告就直接跳过开屏，不会卡等超时。
+#       不解密 HTTPS（无 MITM）、不跑脚本，不额外增加延迟。
+#
+# 实测（iOS，冷启动逐帧对比 + 抓域名）：
+#   菜鸟      第三方开屏消失
+#   志愿汇    开屏与首页插屏消失（聚合了十多家广告平台）
+#   肯德基    首页营销弹窗消失，启动约 8 秒 → 4 秒
+#   京东/淘宝 拦掉其中的第三方广告 SDK
+#
+# 注意：
+# 1. 装好后头几次启动可能还会出现广告：那是 SDK 之前缓存好的素材，
+#    多冷启动几次、缓存用完就没了。
+# 2. 京东、拼多多的开屏由它们自己的业务接口下发，与正常功能同一域名，
+#    按域名拦不掉（需要 MITM 改写，本模块刻意不做）。
+# 3. 只收录纯广告域名；与正常内容共用的域名（如 aliyuncs.com、umeng.com、
+#    百度/美团/爱奇艺图片域名）只拦具体子域名或不拦，避免误伤。
+
+[Rule]
+# 腾讯广点通（优量汇）
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+# 字节穿山甲
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,ctobsnssdk.com,REJECT
+# 快手联盟
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+# 百度联盟（只拦广告子域名，不影响百度其他服务）
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,mobads-logs.baidu.com,REJECT
+DOMAIN-SUFFIX,wn.pos.baidu.com,REJECT
+DOMAIN-SUFFIX,als.baidu.com,REJECT
+# 阿里系广告：Tanx、UC 汇川、广告监测上报
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,huichuan.sm.cn,REJECT
+DOMAIN-SUFFIX,huichuan-mc.sm.cn,REJECT
+DOMAIN-SUFFIX,admonitor-feedback.cn-hangzhou.log.aliyuncs.com,REJECT
+# 友盟广告（只拦 DSP 子域名，不影响友盟统计）
+DOMAIN-SUFFIX,dsp.ads.umeng.com,REJECT
+DOMAIN-SUFFIX,dspvideo.umeng.com,REJECT
+DOMAIN-SUFFIX,u-aix-files.oss-cn-zhangjiakou.aliyuncs.com,REJECT
+# 广告聚合 / ADX / DSP（App 接了多家时会按瀑布流轮换，需整串拦截）
+DOMAIN-SUFFIX,anythinktech.com,REJECT
+DOMAIN-SUFFIX,yfanads.cn,REJECT
+DOMAIN-SUFFIX,yfanads.com,REJECT
+DOMAIN-SUFFIX,yunxish.com,REJECT
+DOMAIN-SUFFIX,iggrowth.cn,REJECT
+DOMAIN-SUFFIX,admobile.top,REJECT
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+DOMAIN-SUFFIX,1rtb.com,REJECT
+DOMAIN-SUFFIX,1rtb.net,REJECT
+DOMAIN-SUFFIX,ssp.iytcdn.com,REJECT
+DOMAIN-SUFFIX,ad-scope.com.cn,REJECT
+DOMAIN-SUFFIX,statisticslinks.com,REJECT
+DOMAIN-SUFFIX,adintl.cn,REJECT
+DOMAIN-SUFFIX,adgain.cn,REJECT
+DOMAIN-SUFFIX,datads.cn,REJECT
+DOMAIN-SUFFIX,bidex.cn,REJECT
+DOMAIN-SUFFIX,biddingx.com,REJECT
+DOMAIN-SUFFIX,fancydsp.com,REJECT
+DOMAIN-SUFFIX,domob.cn,REJECT
+DOMAIN-SUFFIX,tianmu.mobi,REJECT
+DOMAIN-SUFFIX,hangzhoumengfa.com,REJECT
+DOMAIN-SUFFIX,1b1tech.com,REJECT
+DOMAIN-SUFFIX,adn-plus.com.cn,REJECT
+DOMAIN-SUFFIX,ydmob.com,REJECT
+# 肯德基：首页营销弹窗和广告条（拦截后启动也更快，点餐不受影响）
+DOMAIN-SUFFIX,dynamicad.kfc.com.cn,REJECT
