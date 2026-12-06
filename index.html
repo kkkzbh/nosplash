@@ -7,6 +7,7 @@
 <style>
   body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; margin: 0; padding: 48px 24px; max-width: 520px; margin-inline: auto; color: #1d1d1f; background: #f5f5f7; }
   h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 36px 0 4px; }
   p { color: #555; }
   a.button, button { display: block; width: 100%; box-sizing: border-box; text-align: center; padding: 14px; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; border: 0; margin: 12px 0; cursor: pointer; }
   a.button { background: #0a84ff; color: #fff; }
@@ -18,24 +19,32 @@
 </head>
 <body>
 <h1>NoSplash 去广告</h1>
-<p>小火箭模块：拦掉广告平台的请求，App 跳过开屏、不弹插屏。48 条域名规则，无 MITM、无脚本。</p>
-
-<a class="button" id="install" href="#">安装到小火箭</a>
+<p>拦掉广告平台的请求，App 跳过开屏、不弹插屏。纯域名规则，无 MITM、无脚本。</p>
+<a class="button" id="install" href="#">安装 NoSplash</a>
 <button id="copy">复制模块地址</button>
 <code id="url"></code>
+
+<h2>NoSplash 增强（选装）</h2>
+<p>贴吧、Reddit 信息流推广，高德地图推广卡片，QQ音乐开屏素材。需要先在小火箭里开启 HTTPS 解密并信任证书。</p>
+<a class="button" id="install-plus" href="#">安装 NoSplash 增强</a>
+<button id="copy-plus">复制增强版地址</button>
+<code id="url-plus"></code>
 
 <p><small>请在 iPhone 上用 Safari 打开本页，并已安装 Shadowrocket。安装后在「配置 → 模块」里确认「NoSplash 去广告」已打勾。<br>
 头几次启动可能仍有已缓存的广告，重开几次即可。<br>
 <a href="https://github.com/kkkzbh/nosplash">说明与反馈</a></small></p>
 
 <script>
-  const module = "https://raw.githubusercontent.com/kkkzbh/nosplash/main/nosplash.module";
-  document.getElementById("url").textContent = module;
-  document.getElementById("install").href = "shadowrocket://install?module=" + encodeURIComponent(module);
-  document.getElementById("copy").onclick = async (event) => {
-    await navigator.clipboard.writeText(module);
-    event.target.textContent = "已复制";
-  };
+  const base = "https://raw.githubusercontent.com/kkkzbh/nosplash/main/";
+  for (const [suffix, file] of [["", "nosplash.module"], ["-plus", "nosplash-plus.module"]]) {
+    const module = base + file;
+    document.getElementById("url" + suffix).textContent = module;
+    document.getElementById("install" + suffix).href = "shadowrocket://install?module=" + encodeURIComponent(module);
+    document.getElementById("copy" + suffix).onclick = async (event) => {
+      await navigator.clipboard.writeText(module);
+      event.target.textContent = "已复制";
+    };
+  }
 </script>
 </body>
 </html>

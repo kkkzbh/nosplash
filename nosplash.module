@@ -1,5 +1,5 @@
 #!name=NoSplash 去广告
-#!desc=开屏/插屏广告拦截：国内主流广告联盟与聚合平台，共 48 条，纯域名 REJECT，无 MITM、无脚本
+#!desc=开屏/插屏广告拦截：国内主流广告联盟与聚合平台，共 65 条，纯域名 REJECT，无 MITM、无脚本
 #!category=去广告
 
 # 主页与更新：https://github.com/kkkzbh/nosplash
@@ -16,6 +16,7 @@
 #   志愿汇    开屏与首页插屏消失（聚合了十多家广告平台）
 #   肯德基    首页营销弹窗消失，启动约 8 秒 → 4 秒
 #   京东/淘宝 拦掉其中的第三方广告 SDK
+#   QQ音乐/高德 拦掉广告投放域名（页面内推广见 NoSplash 增强）
 #
 # 注意：
 # 1. 装好后头几次启动可能还会出现广告：那是 SDK 之前缓存好的素材，
@@ -80,5 +81,24 @@ DOMAIN-SUFFIX,hangzhoumengfa.com,REJECT
 DOMAIN-SUFFIX,1b1tech.com,REJECT
 DOMAIN-SUFFIX,adn-plus.com.cn,REJECT
 DOMAIN-SUFFIX,ydmob.com,REJECT
+# 腾讯音乐（QQ音乐）广告投放与素材
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adcdn6.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN,p.l.qq.com,REJECT
+DOMAIN,us.l.qq.com,REJECT
+DOMAIN-SUFFIX,imtmp.net,REJECT
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT
+DOMAIN,wallpaper-1258344696.file.myqcloud.com,REJECT
+# 高德地图：广告信息与素材
+DOMAIN,amap-aos-info-nogw.amap.com,REJECT
+DOMAIN,free-aos-cdn-image.amap.com,REJECT
+DOMAIN-SUFFIX,v.smtcdns.com,REJECT
 # 肯德基：首页营销弹窗和广告条（拦截后启动也更快，点餐不受影响）
 DOMAIN-SUFFIX,dynamicad.kfc.com.cn,REJECT
