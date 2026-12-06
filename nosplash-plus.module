@@ -1,6 +1,8 @@
 #!name=NoSplash 增强
 #!desc=App 内信息流/页面广告：贴吧、高德、Reddit、QQ音乐。需要开启 HTTPS 解密（MITM），配合 NoSplash 使用
 #!category=去广告
+#!arguments=TRANSLATE:"#"
+#!arguments-desc=TRANSLATE：Reddit 帖子自动翻译成简体中文。填 http-request 开启，填 # 关闭（默认关闭：开启后 Reddit 服务器要逐条翻译，信息流明显变慢）。
 
 # 主页与更新：https://github.com/kkkzbh/nosplash
 #
@@ -15,7 +17,7 @@
 #   贴吧    开屏、信息流/吧内/帖子页的广告与直播推广、悬浮广告
 #           （改写脚本来自 app2smile/rules，MIT 许可，固定在一次提交上，上游改动不会自动生效）
 #   高德    开屏、首页推广卡片、搜索联想里的广告、地点详情页的优惠/推广模块、导航中的广告提示
-#   Reddit  信息流和评论区里的推广帖；另外关闭 NSFW 提示、帖子自动翻译为简体中文
+#   Reddit  信息流和评论区里的推广帖；另外关闭 NSFW 提示；可选帖子自动翻译（模块参数，默认关）
 #   QQ音乐  开屏素材、推广图片
 
 [General]
@@ -56,9 +58,9 @@ http-response-jq ^https?://m5\.amap\.com/ws/perception/drive/(routeInfo|routePla
 http-response-jq ^https?://gql(-fed)?\.reddit\.com/ 'walk(if type == "array" then map(select((type == "object" and (.__typename == "AdPost" or ((.node|type) == "object" and (.node.__typename == "AdPost" or (.node.adPayload|type) == "object" or ((.node.cells|type) == "array" and ([.node.cells[] | select(type == "object" and (.__typename == "AdMetadataCell" or .isAdPost == true))] | length > 0)))))) | not)) else (if type == "object" then (if (.commentsPageAds|type) == "array" then .commentsPageAds = [] else . end) | (if .isNsfw == true then .isNsfw = false else . end) | (if .isNsfwMediaBlocked == true then .isNsfwMediaBlocked = false else . end) | (if .isNsfwContentShown == false then .isNsfwContentShown = true else . end) else . end) end)'
 
 [Header Rewrite]
-# Reddit：帖子自动翻译成简体中文
-^https://gql(-fed)?\.reddit\.com/ header-del x-reddit-translations
-^https://gql(-fed)?\.reddit\.com/ header-add x-reddit-translations "enabled, seo, zh-hans"
+# Reddit：帖子自动翻译成简体中文（模块参数 TRANSLATE，默认关闭）
+{{{TRANSLATE}}} ^https://gql(-fed)?\.reddit\.com/ header-del x-reddit-translations
+{{{TRANSLATE}}} ^https://gql(-fed)?\.reddit\.com/ header-add x-reddit-translations "enabled, seo, zh-hans"
 
 [Script]
 贴吧json = type=http-response,pattern=^https?://(tiebac|c\.tieba)\.baidu\.com/(c/(s/sync|f/(ad/getSplashAd|frs/(page|threadlist|generalTabList)|pb/(pic)?page|excellent/personalized))$|tiebaads/commonbatch\?),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/df6366a7024e0b3f0aa3510c5b791eea6f3cba89/js/tieba-json.js,script-update-interval=0
